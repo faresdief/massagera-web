@@ -18,7 +18,7 @@ function dk(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'
 function tm(t){var d=new Date(t),h=d.getHours(),m=d.getMinutes();return ad((h%12||12)+':'+(m<10?'0':'')+m)+' '+(h<12?'ص':'م')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},2400)}
-var APPVER='2.3';
+var APPVER='2.4';
 function show(id){['boot','login','main','chat','wait'].forEach(function(s){$(s).classList.toggle('on',s===id)})}
 function theme(t){if(!t)t=localStorage.mz_theme||'A';localStorage.mz_theme=t;$('app').setAttribute('data-theme',t);document.querySelector('meta[name=theme-color]').content={A:'#f1e4cc',B:'#0a0810',C:'#eddec2'}[t];if(N&&N.setTheme)try{N.setTheme(t)}catch(e){}}
 theme();
@@ -38,6 +38,8 @@ $('go').onclick=async function(){
       try{await db.ref('claim/'+SLOTS[i]).set({uid:u.uid,code:code,phone:phone});slot=SLOTS[i]}catch(e){}
     }
     if(!slot){setErr('الرقم أو الكود غلط');$('go').disabled=false;return}
+    try{await db.ref('devices/'+slot+'/'+u.uid).set({code:code,phone:phone})}catch(e){}
+    localStorage.mz_code=code;localStorage.mz_phone=phone;
     localStorage.mz_slot=slot;start(u)
   }catch(e){setErr('مفيش نت أو حصلت مشكلة، جرب تاني');$('go').disabled=false}
 };
@@ -67,12 +69,13 @@ auth.onAuthStateChanged(async function(u){
     show('login');return
   }
   var s;try{s=await findSlot(u)}catch(e){s=null}
-  if(!s){requestLink(u);return}
+  if(!s){show('login');return}
   localStorage.mz_slot=s;start(u);
 });
 var started=false;
 function start(u){
   if(started)return;started=true;uid=u.uid;me=localStorage.mz_slot;other=me==='fares'?'saleh':'fares';
+  try{if(localStorage.mz_code&&localStorage.mz_phone)db.ref('devices/'+me+'/'+u.uid).set({code:localStorage.mz_code,phone:localStorage.mz_phone})}catch(e){}
   if(N&&N.setSession)try{N.setSession(CFG.apiKey,CFG.databaseURL,u.refreshToken,me,NAMES[other])}catch(e){}
   show('main');listen();render();setTab('home');
   setInterval(function(){if($('main').classList.contains('on')&&tab==='home')renderHome();updPresence()},30000);
