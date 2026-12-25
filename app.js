@@ -22,7 +22,7 @@ function dk(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'
 function tm(t){var d=new Date(t),h=d.getHours(),m=d.getMinutes();return '<bdi dir="ltr" class="tz">'+ad((h%12||12))+'<span class="cl">:</span>'+ad((m<10?'0':'')+m)+'</bdi> '+(h<12?'ص':'م')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},2400)}
-var APPVER='2.8.2';
+var APPVER='2.8.3';
 function show(id){['boot','login','main','chat','wait'].forEach(function(s){$(s).classList.toggle('on',s===id)})}
 function sysDark(){try{if(N&&N.isDark)return !!N.isDark()}catch(e){}try{return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)}catch(e){return false}}
 function theme(t,save){if(!t)t=localStorage.mz_theme||(sysDark()?'D':'N');if(save)localStorage.mz_theme=t;$('app').setAttribute('data-theme',t);document.querySelector('meta[name=theme-color]').content={N:'#F3F5F7',D:'#111827',A:'#f1e4cc',B:'#0a0810',C:'#eddec2'}[t]||'#F3F5F7';if(N&&N.setTheme)try{N.setTheme(t)}catch(e){}}
