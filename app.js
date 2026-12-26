@@ -261,7 +261,7 @@ function drawMsgs(scroll){
     else if(m.type==='fx'){cls+=' fx';body='<div class="fxb">'+(m.fx==='confetti'?'🎉 كونفيتي':'❤️ قلوب')+'</div>'}
     else body=esc(m.text);
     if(m.type==='text'&&isEmojiOnly(m.text))cls+=' jumbo';
-    var meta='<div class="m">'+(m.edited?'<span class="ed">معدّلة</span>':'')+'<span>'+tm(m.ts)+'</span>'+(mine?'<span class="tk'+(rrOn&&otherSeen>=m.ts?' seen':'')+'">'+(rrOn&&otherSeen>=m.ts?'✓✓':'✓')+'</span>':'')+'</div>';
+    var meta='<div class="m">'+(m.edited?'<span class="ed">معدّلة</span>':'')+'<span>'+tm(m.ts)+'</span>'+(mine?(function(){var sn=rrOn&&otherSeen>=m.ts;return '<span class="tk'+(sn?' seen':'')+'" role="img" aria-label="'+(sn?'اتقرأت':'اتسلمت')+'">'+(sn?'✓✓':'✓')+'</span>'})():'')+'</div>';
     var q=m.re?'<div class="q"><b>'+(m.re.from===me?'أنت':NAMES[m.re.from]||'')+'</b><span>'+esc((m.re.text||'').slice(0,90))+'</span></div>':'';
     var rr=rx[m.id]||{},rxs=Object.keys(rr).map(function(k){return '<span>'+esc(rr[k])+'</span>'}).join('');
     h+='<div class="'+cls+'" data-id="'+m.id+'">'+q+body+meta+(rxs?'<div class="rxs">'+rxs+'</div>':'')+'</div>';
